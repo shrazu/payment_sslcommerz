@@ -15,17 +15,23 @@ SUPPORTED_CURRENCIES = ("BDT", "USD", "EUR", "GBP", "AUD", "CAD", "SGD", "INR", 
 MIN_AMOUNT_BDT = 10.0
 
 # The codes of the default primary payment methods to activate.
-DEFAULT_PAYMENT_METHOD_CODES = {"card", "mobile", "bank"}
+DEFAULT_PAYMENT_METHOD_CODES = {"bkash", "nagad", "rocket", "card", "mobile", "bank"}
 
-# Mapping of Odoo payment method codes to SSLCommerz `multi_card_name` gateway groups. It restricts
-# the gateways shown on the SSLCommerz checkout page to the method the customer picked in Odoo.
-PAYMENT_METHODS_MAPPING = {
-    "card": "visacard,mastercard,amexcard,othercard",
-    "visa": "visacard",
-    "mastercard": "mastercard",
-    "amex": "amexcard",
-    "mobile": "mobilebank",
-    "bank": "internetbank",
+# Mapping of Odoo payment method codes to SSLCommerz gateways (`gw` of the session's `desc`).
+# These methods send the customer straight to the gateway's own page; the other methods open the
+# SSLCommerz checkout page, where the customer picks the gateway.
+DIRECT_GATEWAYS = {
+    "bkash": "bkash",
+    "nagad": "nagad",
+    "rocket": "dbblmobilebanking",
+}
+
+# Mapping of the `card_type` prefixes SSLCommerz reports to the Odoo payment method codes.
+CARD_TYPE_PREFIXES = {
+    "BKASH": "bkash",
+    "NAGAD": "nagad",
+    "DBBLMOBILEB": "rocket",
+    "ROCKET": "rocket",
 }
 
 # Mapping of transaction states to SSLCommerz statuses.

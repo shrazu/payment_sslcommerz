@@ -11,13 +11,39 @@
         <field name="image" type="base64" file="payment/static/img/card.png"/>
     </record>
 
-    <record id="payment_method_mobile" model="payment.method">
-        <field name="name">bKash / Nagad / Rocket</field>
-        <field name="code">mobile</field>
-        <field name="sequence">5</field>
+    <!-- Direct gateways: the customer goes straight to the gateway's own page. -->
+
+    <record id="payment_method_bkash" model="payment.method">
+        <field name="name">bKash</field>
+        <field name="code">bkash</field>
+        <field name="sequence">1</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="supported_country_ids" eval="[Command.set([ref('base.bd')])]"/>
-        <field name="supported_currency_ids" eval="[Command.set([ref('base.BDT')])]"/>
+        <field name="image" type="base64" file="payment_sslcommerz/static/img/bkash.png"/>
+    </record>
+
+    <record id="payment_method_nagad" model="payment.method">
+        <field name="name">Nagad</field>
+        <field name="code">nagad</field>
+        <field name="sequence">2</field>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="image" type="base64" file="payment_sslcommerz/static/img/nagad.png"/>
+    </record>
+
+    <record id="payment_method_rocket" model="payment.method">
+        <field name="name">Rocket</field>
+        <field name="code">rocket</field>
+        <field name="sequence">3</field>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="image" type="base64" file="payment_sslcommerz/static/img/rocket.png"/>
+    </record>
+
+    <!-- Checkout page: the customer picks the gateway on the SSLCommerz page. -->
+
+    <record id="payment_method_mobile" model="payment.method">
+        <field name="name">Other Mobile Banking</field>
+        <field name="code">mobile</field>
+        <field name="sequence">15</field>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
         <field name="image" type="base64" file="payment/static/img/mobile.png"/>
     </record>
 
@@ -26,8 +52,6 @@
         <field name="code">bank</field>
         <field name="sequence">20</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="supported_country_ids" eval="[Command.set([ref('base.bd')])]"/>
-        <field name="supported_currency_ids" eval="[Command.set([ref('base.BDT')])]"/>
         <field name="image" type="base64" file="payment/static/img/bank.png"/>
     </record>
 

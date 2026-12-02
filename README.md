@@ -7,8 +7,9 @@ banking.
 ## Features
 
 - Redirect checkout to the SSLCommerz hosted payment page (sandbox and live).
-- Payment methods in Odoo: *bKash / Nagad / Rocket*, *Card*, *Internet Banking*; the SSLCommerz
-  page only shows the gateways of the method chosen in Odoo (`multi_card_name`).
+- Payment methods in Odoo: *bKash*, *Nagad* and *Rocket* send the customer straight to the
+  gateway's own page; *Card*, *Other Mobile Banking* and *Internet Banking* open the SSLCommerz
+  checkout page. All methods accept foreign currencies, which SSLCommerz converts to BDT.
 - Successful payments are confirmed with the SSLCommerz validation API (amount and currency
   checked); failed and canceled payments are checked with their `verify_sign` signature.
 - IPN (server-to-server notification) support.

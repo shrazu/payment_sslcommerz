@@ -37,7 +37,7 @@ class PaymentTransaction(models.Model):
             return super()._get_specific_rendering_values(processing_values)
 
         session_data = self._sslcommerz_create_session()
-        gateway_url = session_data["GatewayPageURL"]
+        gateway_url = self._sslcommerz_get_gateway_url(session_data)
 
         # The redirect form is submitted with GET, which drops the query string of its action: pass
         # the query parameters of the gateway URL as form inputs instead.
@@ -47,6 +47,27 @@ class PaymentTransaction(models.Model):
             "http_method": "get",
             "url_params": dict(parse_qsl(split_url.query)),
         }
+
+    def _sslcommerz_get_gateway_url(self, session_data):
+        """Return the URL to redirect the customer to.
+
+        Methods with a direct gateway (bKash, Nagad, Rocket) skip the SSLCommerz checkout page and
+        open the gateway's own page, when the store offers that gateway.
+
+        :param dict session_data: The session data returned by SSLCommerz.
+        :return: The redirection URL.
+        :rtype: str
+        """
+        if gateway := const.DIRECT_GATEWAYS.get(self.payment_method_id.code):
+            for gateway_data in session_data.get("desc") or []:
+                if gateway_data.get("gw") == gateway and gateway_data.get("redirectGatewayURL"):
+                    return gateway_data["redirectGatewayURL"]
+            _logger.warning(
+                "SSLCommerz offers no %s gateway for transaction %s: opening the checkout page.",
+                gateway,
+                self.reference,
+            )
+        return session_data["GatewayPageURL"]
 
     def _sslcommerz_create_session(self):
         """Open a payment session with SSLCommerz.
@@ -87,9 +108,6 @@ class PaymentTransaction(models.Model):
             "product_category": "General",
             "product_profile": "general",
         }
-        if gateways := const.PAYMENT_METHODS_MAPPING.get(self.payment_method_id.code):
-            payload["multi_card_name"] = gateways
-
         session_data = provider._send_api_request(
             "POST", const.SESSION_ENDPOINT, data=payload, reference=self.reference
         )
@@ -325,7 +343,13 @@ class PaymentTransaction(models.Model):
         """
         brand = (payment_data.get("card_brand") or "").upper()
         card_type = (payment_data.get("card_type") or "").upper()
-        if "MOBILE" in brand or card_type.startswith(("BKASH", "NAGAD", "ROCKET", "UPAY")):
+        direct_codes = [
+            code for prefix, code in const.CARD_TYPE_PREFIXES.items()
+            if card_type.startswith(prefix)
+        ]
+        if direct_codes:
+            code = direct_codes[0]
+        elif "MOBILE" in brand:
             code = "mobile"
         elif brand in ("IB", "INTERNETBANKING") or "INTERNET" in brand:
             code = "bank"
