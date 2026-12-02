@@ -8,7 +8,7 @@
         <field name="code">card</field>
         <field name="sequence">10</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment/static/img/card.png"/>
+        <field name="image" type="bytes" file="payment/static/img/card.png"/>
     </record>
 
     <!-- Direct gateways: the customer goes straight to the gateway's own page. -->
@@ -18,7 +18,7 @@
         <field name="code">bkash</field>
         <field name="sequence">1</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment_sslcommerz/static/img/bkash.png"/>
+        <field name="image" type="bytes" file="payment_sslcommerz/static/img/bkash.png"/>
     </record>
 
     <record id="payment_method_nagad" model="payment.method">
@@ -26,7 +26,7 @@
         <field name="code">nagad</field>
         <field name="sequence">2</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment_sslcommerz/static/img/nagad.png"/>
+        <field name="image" type="bytes" file="payment_sslcommerz/static/img/nagad.png"/>
     </record>
 
     <record id="payment_method_rocket" model="payment.method">
@@ -34,7 +34,7 @@
         <field name="code">rocket</field>
         <field name="sequence">3</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment_sslcommerz/static/img/rocket.png"/>
+        <field name="image" type="bytes" file="payment_sslcommerz/static/img/rocket.png"/>
     </record>
 
     <!-- Checkout page: the customer picks the gateway on the SSLCommerz page. -->
@@ -44,7 +44,7 @@
         <field name="code">mobile</field>
         <field name="sequence">15</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment/static/img/mobile.png"/>
+        <field name="image" type="bytes" file="payment/static/img/mobile.png"/>
     </record>
 
     <record id="payment_method_bank" model="payment.method">
@@ -52,7 +52,7 @@
         <field name="code">bank</field>
         <field name="sequence">20</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment/static/img/bank.png"/>
+        <field name="image" type="bytes" file="payment/static/img/bank.png"/>
     </record>
 
     <!-- === PAYMENT METHOD BRANDS === -->
@@ -63,7 +63,7 @@
         <field name="sequence">50</field>
         <field name="primary_payment_method_id" ref="payment_method_card"/>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment/static/img/visa.png"/>
+        <field name="image" type="bytes" file="payment/static/img/visa.png"/>
     </record>
 
     <record id="payment_method_mastercard" model="payment.method">
@@ -72,7 +72,7 @@
         <field name="sequence">50</field>
         <field name="primary_payment_method_id" ref="payment_method_card"/>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment/static/img/mastercard.png"/>
+        <field name="image" type="bytes" file="payment/static/img/mastercard.png"/>
     </record>
 
     <record id="payment_method_amex" model="payment.method">
@@ -81,7 +81,7 @@
         <field name="sequence">60</field>
         <field name="primary_payment_method_id" ref="payment_method_card"/>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
-        <field name="image" type="base64" file="payment/static/img/amex.png"/>
+        <field name="image" type="bytes" file="payment/static/img/amex.png"/>
     </record>
 
 </odoo>
