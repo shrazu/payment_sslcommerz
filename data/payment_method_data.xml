@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- === PRIMARY PAYMENT METHODS === -->
+
+    <record id="payment_method_card" model="payment.method">
+        <field name="name">Card</field>
+        <field name="code">card</field>
+        <field name="sequence">10</field>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="image" type="base64" file="payment/static/img/card.png"/>
+    </record>
+
+    <record id="payment_method_mobile" model="payment.method">
+        <field name="name">bKash / Nagad / Rocket</field>
+        <field name="code">mobile</field>
+        <field name="sequence">5</field>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.bd')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.BDT')])]"/>
+        <field name="image" type="base64" file="payment/static/img/mobile.png"/>
+    </record>
+
+    <record id="payment_method_bank" model="payment.method">
+        <field name="name">Internet Banking</field>
+        <field name="code">bank</field>
+        <field name="sequence">20</field>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="supported_country_ids" eval="[Command.set([ref('base.bd')])]"/>
+        <field name="supported_currency_ids" eval="[Command.set([ref('base.BDT')])]"/>
+        <field name="image" type="base64" file="payment/static/img/bank.png"/>
+    </record>
+
+    <!-- === PAYMENT METHOD BRANDS === -->
+
+    <record id="payment_method_visa" model="payment.method">
+        <field name="name">VISA</field>
+        <field name="code">visa</field>
+        <field name="sequence">50</field>
+        <field name="primary_payment_method_id" ref="payment_method_card"/>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="image" type="base64" file="payment/static/img/visa.png"/>
+    </record>
+
+    <record id="payment_method_mastercard" model="payment.method">
+        <field name="name">MasterCard</field>
+        <field name="code">mastercard</field>
+        <field name="sequence">50</field>
+        <field name="primary_payment_method_id" ref="payment_method_card"/>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="image" type="base64" file="payment/static/img/mastercard.png"/>
+    </record>
+
+    <record id="payment_method_amex" model="payment.method">
+        <field name="name">American Express</field>
+        <field name="code">amex</field>
+        <field name="sequence">60</field>
+        <field name="primary_payment_method_id" ref="payment_method_card"/>
+        <field name="provider_id" ref="payment_provider_sslcommerz"/>
+        <field name="image" type="base64" file="payment/static/img/amex.png"/>
+    </record>
+
+</odoo>
