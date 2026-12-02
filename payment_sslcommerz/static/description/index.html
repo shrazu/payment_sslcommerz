@@ -1,0 +1,208 @@
+<section class="container" style="max-width: 1100px; font-size: 16px; line-height: 1.6;">
+
+    <!-- ===== HERO ===== -->
+    <div class="row py-4 align-items-center">
+        <div class="col-md-7">
+            <span class="badge" style="background-color: #0f766e; color: #fff; font-size: 13px; padding: 6px 12px;">Odoo 20 &middot; Payment Provider &middot; Free</span>
+            <h1 class="mt-3 mb-3" style="font-weight: 800; color: #1e3a8a;">SSLCommerz Payment Provider</h1>
+            <p class="lead" style="color: #374151;">
+                Accept <b>bKash</b>, <b>Nagad</b>, <b>Rocket</b>, <b>Visa / MasterCard / Amex</b>,
+                other mobile banking and internet banking in Odoo through the SSLCommerz gateway,
+                and refund customers from Odoo in a click.
+            </p>
+            <p style="color: #6b7280;">Works with Sales, Invoicing, eCommerce, the customer portal and payment links.</p>
+        </div>
+        <div class="col-md-5 text-center">
+            <img src="images/hero_payment_form.png" class="img-fluid" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18);" alt="Payment methods on the Odoo payment form"/>
+        </div>
+    </div>
+
+    <!-- ===== FEATURES ===== -->
+    <h2 class="mt-4 mb-3" style="color: #1e3a8a; font-weight: 700;">Features</h2>
+    <div class="row">
+        <div class="col-md-6 mb-3"><div class="p-3 h-100" style="background: #f3f4f6; border-radius: 10px;">
+            <h5 style="font-weight: 700;">bKash, Nagad and Rocket in one click</h5>
+            Each wallet is its own payment method with its logo. The customer goes straight to the
+            wallet's payment page, without an extra page in between.
+        </div></div>
+        <div class="col-md-6 mb-3"><div class="p-3 h-100" style="background: #f3f4f6; border-radius: 10px;">
+            <h5 style="font-weight: 700;">Cards and internet banking</h5>
+            Card, Other Mobile Banking and Internet Banking open the secure SSLCommerz checkout page.
+            Card details never touch your Odoo server.
+        </div></div>
+        <div class="col-md-6 mb-3"><div class="p-3 h-100" style="background: #f3f4f6; border-radius: 10px;">
+            <h5 style="font-weight: 700;">Safe payment confirmation</h5>
+            Every successful payment is confirmed with the SSLCommerz validation API, and its amount and
+            currency are checked. Failed and cancelled payments are checked with their signature.
+            Instant Payment Notifications (IPN) confirm payments even if the customer closes the browser.
+        </div></div>
+        <div class="col-md-6 mb-3"><div class="p-3 h-100" style="background: #f3f4f6; border-radius: 10px;">
+            <h5 style="font-weight: 700;">Refunds from Odoo</h5>
+            Full and partial refunds from the payment in Odoo. Odoo follows the refund until SSLCommerz
+            completes it, then records the refund payment.
+        </div></div>
+        <div class="col-md-6 mb-3"><div class="p-3 h-100" style="background: #f3f4f6; border-radius: 10px;">
+            <h5 style="font-weight: 700;">Foreign currencies</h5>
+            Sell in USD, EUR, GBP and more: SSLCommerz converts to BDT, Odoo stores the settled BDT amount,
+            and refunds are converted at the same rate.
+        </div></div>
+        <div class="col-md-6 mb-3"><div class="p-3 h-100" style="background: #f3f4f6; border-radius: 10px;">
+            <h5 style="font-weight: 700;">Risk review</h5>
+            Payments SSLCommerz flags as risky stay <i>Pending</i> with a message, so you can review them
+            before delivering.
+        </div></div>
+    </div>
+
+    <!-- ===== 1. REGISTER ===== -->
+    <h2 class="mt-5 mb-3" style="color: #1e3a8a; font-weight: 700;">1. Get SSLCommerz credentials</h2>
+    <h5 style="font-weight: 700;">Sandbox (testing) &mdash; free</h5>
+    <ol>
+        <li>Register at <a href="https://developer.sslcommerz.com/registration/" target="_blank">developer.sslcommerz.com/registration</a>.
+            No trade license is needed.</li>
+        <li>SSLCommerz emails you a <b>Store ID</b> and a <b>Store Password (API/Secret Key)</b>.
+            Use these two values in Odoo, not the merchant panel login password.</li>
+    </ol>
+    <h5 class="mt-3" style="font-weight: 700;">Live (real payments)</h5>
+    <ol>
+        <li>Open a merchant account with SSLCommerz (trade license, bank account and website policy
+            pages are usually required). SSLCommerz charges a fee per transaction.</li>
+        <li>SSLCommerz sends you the live Store ID and Store Password.</li>
+        <li>Give SSLCommerz the <b>public IP address of your Odoo server</b>: the refund API only
+            accepts registered IPs in live mode.</li>
+    </ol>
+
+    <!-- ===== 2. CONFIGURE ===== -->
+    <h2 class="mt-5 mb-3" style="color: #1e3a8a; font-weight: 700;">2. Install and configure</h2>
+    <ol>
+        <li>Install <b>Payment Provider: SSLCommerz</b> from the Apps menu.</li>
+        <li>Go to <b>Invoicing / Accounting &rarr; Configuration &rarr; Payment Providers &rarr; SSLCommerz</b>.</li>
+        <li>In the <b>Configuration</b> tab, enter the <b>Store ID</b> and <b>Store Password</b>.</li>
+        <li>Leave <b>Live</b> unticked for the sandbox; tick it only with live credentials.</li>
+        <li>Make sure the <b>Published</b> button at the top is on, so customers see the provider.</li>
+    </ol>
+    <div class="alert" style="background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px;">
+        <b>Important:</b> sandbox credentials only work with <i>Live</i> unticked, and live credentials
+        only with <i>Live</i> ticked. A mismatch gives <i>&quot;Store Credential Error Or Store is De-active&quot;</i>.
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><img src="images/setup_credentials.png" class="img-fluid border" style="border-radius: 8px;" alt="Credentials"/>
+            <p class="text-center small text-muted mt-1">Store ID and Store Password</p></div>
+        <div class="col-md-6 mb-3"><img src="images/setup_payment_methods.png" class="img-fluid border" style="border-radius: 8px;" alt="Payment methods"/>
+            <p class="text-center small text-muted mt-1">Payment methods: switch off the ones you don't offer, drag to reorder</p></div>
+    </div>
+    <p>Make sure <b>Settings &rarr; Technical &rarr; System Parameters &rarr; web.base.url</b> is the public
+        address of your Odoo: SSLCommerz sends the customer and the payment notifications back to it.
+        A database on <code>localhost</code> can't receive notifications; use a tunnel (e.g. ngrok) to test locally.</p>
+
+    <!-- ===== 3. CUSTOMER PAYS ===== -->
+    <h2 class="mt-5 mb-3" style="color: #1e3a8a; font-weight: 700;">3. How the customer pays</h2>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 1 &mdash; Open the order</h5>
+            The customer opens the quotation, invoice or payment link and clicks <b>Accept &amp; Pay</b> or <b>Pay Now</b>.</div>
+        <div class="col-md-7"><img src="images/customer_quotation.png" class="img-fluid border" style="border-radius: 8px;" alt="Quotation"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 2 &mdash; Choose a method</h5>
+            bKash, Nagad, Rocket, Card, Other Mobile Banking or Internet Banking, then <b>Pay</b>.
+            The small &#9888; icon only shows in test mode.</div>
+        <div class="col-md-7"><img src="images/customer_payment_methods.png" class="img-fluid border" style="border-radius: 8px;" alt="Payment methods"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 3a &mdash; bKash / Nagad / Rocket</h5>
+            The customer goes straight to the wallet's page to confirm with their number, OTP and PIN.
+            In the sandbox this is the SSLCommerz test page shown here: click <b>Success</b>,
+            <b>Success with risk</b> or <b>Failed</b> to simulate the outcome (no OTP needed).</div>
+        <div class="col-md-7"><img src="images/customer_bkash_sandbox.png" class="img-fluid border" style="border-radius: 8px;" alt="Sandbox gateway page"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 3b &mdash; Card</h5>
+            The SSLCommerz checkout page opens on the Cards tab. Sandbox test card:
+            <code>4111 1111 1111 1111</code>, any future expiry date, CVV <code>111</code>.</div>
+        <div class="col-md-7"><img src="images/customer_card_checkout.png" class="img-fluid border" style="border-radius: 8px;" alt="SSLCommerz checkout"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 4 &mdash; Paid</h5>
+            The customer returns to Odoo. The order is confirmed and marked paid, and Odoo records the
+            payment in accounting.</div>
+        <div class="col-md-7"><img src="images/customer_order_paid.png" class="img-fluid border" style="border-radius: 8px;" alt="Order paid"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">In the backend</h5>
+            The transaction shows the method actually used (here bKash), the SSLCommerz reference and the
+            amount SSLCommerz settled in BDT.</div>
+        <div class="col-md-7"><img src="images/backend_transaction.png" class="img-fluid border" style="border-radius: 8px;" alt="Transaction"/></div>
+    </div>
+
+    <!-- ===== 4. REFUND ===== -->
+    <h2 class="mt-5 mb-3" style="color: #1e3a8a; font-weight: 700;">4. Refund a customer</h2>
+    <p>Refunds are made from the <b>payment</b>, not from the sales order.</p>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 1 &mdash; Open the payment</h5>
+            <b>Invoicing &rarr; Customers &rarr; Payments</b>, open the customer's payment (its memo holds the
+            order reference) and click <b>Refund</b>.</div>
+        <div class="col-md-7"><img src="images/refund_button.png" class="img-fluid border" style="border-radius: 8px;" alt="Refund button"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 2 &mdash; Enter the amount</h5>
+            Keep the full amount or type a smaller one for a partial refund, then click <b>Refund</b>.</div>
+        <div class="col-md-7"><img src="images/refund_wizard.png" class="img-fluid border" style="border-radius: 8px;" alt="Refund wizard"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 3 &mdash; Pending</h5>
+            SSLCommerz accepts the refund and the refund transaction becomes <b>Pending</b> while SSLCommerz
+            processes it. It sends no notification when it is done, so Odoo checks every hour.</div>
+        <div class="col-md-7"><img src="images/refund_pending.png" class="img-fluid border" style="border-radius: 8px;" alt="Refund pending"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Don't want to wait?</h5>
+            Enable developer mode, go to <b>Settings &rarr; Technical &rarr; Scheduled Actions</b>, open
+            <b>SSLCommerz: Check Refund Status</b> and click <b>Run Manually</b>. If SSLCommerz still reports
+            the refund as processing, try again later.</div>
+        <div class="col-md-7"><img src="images/refund_run_manually.png" class="img-fluid border" style="border-radius: 8px;" alt="Run manually"/></div>
+    </div>
+    <div class="row align-items-center mb-4">
+        <div class="col-md-5"><h5 style="font-weight: 700;">Step 4 &mdash; Done</h5>
+            Once SSLCommerz completes the refund, the refund transaction is <b>Confirmed</b>, Odoo posts the
+            refund payment and the payment shows a <b>Refunds</b> button with the whole history.
+            If the order was invoiced, create a credit note to reverse the revenue.</div>
+        <div class="col-md-7"><img src="images/refund_history.png" class="img-fluid border" style="border-radius: 8px;" alt="Refund history"/></div>
+    </div>
+    <div class="alert" style="background: #e0f2fe; border-left: 4px solid #0284c7; border-radius: 6px;">
+        <b>Foreign currency payments</b> are refunded in BDT at the rate SSLCommerz applied to the payment:
+        a 25 EUR refund of a 100 EUR payment settled as 13,000 BDT sends 3,250 BDT. The last partial refund
+        sends exactly what remains, so refunds never exceed the settled amount.
+    </div>
+
+    <!-- ===== FAQ ===== -->
+    <h2 class="mt-5 mb-3" style="color: #1e3a8a; font-weight: 700;">Troubleshooting</h2>
+    <table class="table table-bordered">
+        <thead style="background: #f3f4f6;"><tr><th style="width: 38%;">Problem</th><th>Solution</th></tr></thead>
+        <tbody>
+            <tr><td>&quot;Store Credential Error Or Store is De-active&quot;</td>
+                <td>The <i>Live</i> box doesn't match the credentials (sandbox credentials with Live ticked, or
+                    the reverse), the Store Password is wrong (use the API/Secret Key, not the panel password), or the
+                    store isn't activated yet.</td></tr>
+            <tr><td>The status page keeps showing &quot;Please wait&quot;</td>
+                <td>Odoo processes payments with scheduled actions: make sure scheduled actions run on your server
+                    (they do on Odoo Online and Odoo.sh).</td></tr>
+            <tr><td>No <b>Refund</b> button on the payment</td>
+                <td>The payment must come from an SSLCommerz transaction, and you need the <i>Billing</i> or
+                    <i>Accountant</i> access right.</td></tr>
+            <tr><td>The refund stays Pending</td>
+                <td>SSLCommerz is still processing it. Run <i>SSLCommerz: Check Refund Status</i> later. In live mode,
+                    check that your server's public IP is registered with SSLCommerz.</td></tr>
+            <tr><td>A wallet opens the SSLCommerz page instead of its own page</td>
+                <td>That gateway isn't enabled on your SSLCommerz store: ask SSLCommerz to enable it.</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ===== SUPPORT ===== -->
+    <h2 class="mt-5 mb-3" style="color: #1e3a8a; font-weight: 700;">Support</h2>
+    <p>Questions, bugs or feature requests: <a href="mailto:hsrazu001@gmail.com">hsrazu001@gmail.com</a>
+        or open an issue on <a href="https://github.com/shrazu/payment_sslcommerz" target="_blank">GitHub</a>.</p>
+    <p class="small text-muted mt-4">
+        SSLCommerz, bKash, Nagad, Rocket, Visa, MasterCard and American Express are trademarks of their
+        respective owners. This module is an independent integration and is not affiliated with or endorsed
+        by them.
+    </p>
+</section>
