@@ -6,6 +6,8 @@ Accept **bKash**, **Nagad**, **Rocket**, **Visa / MasterCard / Amex**, other mob
 internet banking in Odoo through [SSLCommerz](https://www.sslcommerz.com/), and refund customers
 from Odoo.
 
+[বাংলা নির্দেশিকা](#বাংলা-দ্রুত-নির্দেশিকা)
+
 Free and open source (LGPL-3). Also on the [Odoo Apps Store](https://apps.odoo.com/apps/modules/20.0/payment_sslcommerz).
 
 ## Features
@@ -73,6 +75,27 @@ needed). Test card: `4111 1111 1111 1111`, any future expiry, CVV `111`.
 - **Status page stuck on "Please wait"**: scheduled actions must run on the server.
 - **Refund stays Pending**: SSLCommerz is still processing it; in live mode check the IP
   registration.
+
+## বাংলা দ্রুত নির্দেশিকা
+
+**১. রেজিস্ট্রেশন:** টেস্টের জন্য <https://developer.sslcommerz.com/registration/> এ বিনামূল্যে রেজিস্টার করুন,
+ইমেইলে **Store ID** আর **Store Password (API/Secret Key)** পাবেন। আসল পেমেন্টের জন্য SSLCommerz এ মার্চেন্ট
+অ্যাকাউন্ট খুলুন, আর রিফান্ডের জন্য Odoo সার্ভারের পাবলিক IP রেজিস্টার করান।
+
+**২. সেটআপ:** *Invoicing → Configuration → Payment Providers → SSLCommerz* এ Store ID আর Store Password দিন।
+স্যান্ডবক্সে **Live** এ টিক দেবেন না, লাইভ ক্রেডেনশিয়াল দিলে টিক দিন। **Published** চালু রাখুন।
+
+**৩. পেমেন্ট:** কাস্টমার **Accept & Pay / Pay Now** চেপে bKash, Nagad, Rocket, Card ইত্যাদি বেছে নেয়।
+bKash / Nagad / Rocket সরাসরি ওয়ালেটের পেজে যায়, Card SSLCommerz এর পেজ খোলে। স্যান্ডবক্সে টেস্ট পেজে
+**Success** চাপুন (OTP লাগবে না); টেস্ট কার্ড `4111 1111 1111 1111`, CVV `111`।
+
+**৪. রিফান্ড:** *Invoicing → Customers → Payments* এ পেমেন্ট খুলে **Refund** চাপুন, পুরো বা আংশিক অ্যামাউন্ট দিন।
+রিফান্ড **Pending** হয়, Odoo প্রতি ঘণ্টায় চেক করে **Confirmed** করে।
+**অপেক্ষা করতে না চাইলে:** Developer mode এ *Settings → Technical → Scheduled Actions → SSLCommerz: Check
+Refund Status → Run Manually* চাপুন।
+
+**৫. সমস্যা:** "Store Credential Error" এলে *Live* বক্স আর ক্রেডেনশিয়াল মিলছে কিনা দেখুন। "Please wait" এ
+আটকে থাকলে সার্ভারে cron চলছে কিনা দেখুন।
 
 ## Tests
 

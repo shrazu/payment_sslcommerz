@@ -11,6 +11,7 @@
                 and refund customers from Odoo in a click.
             </p>
             <p style="color: #6b7280;">Works with Sales, Invoicing, eCommerce, the customer portal and payment links.</p>
+            <p><a href="#bangla" style="color: #166534; font-weight: 600;">বাংলা নির্দেশিকা দেখুন &darr;</a></p>
         </div>
         <div class="col-md-5 text-center">
             <img src="images/hero_payment_form.png" class="img-fluid" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18);" alt="Payment methods on the Odoo payment form"/>
@@ -195,6 +196,72 @@
                 <td>That gateway isn't enabled on your SSLCommerz store: ask SSLCommerz to enable it.</td></tr>
         </tbody>
     </table>
+
+    <!-- ===== BANGLA QUICK GUIDE ===== -->
+    <div id="bangla" class="mt-5 p-4" style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Kohinoor Bangla', sans-serif;">
+        <h2 class="mb-3" style="color: #166534; font-weight: 700;">বাংলা দ্রুত নির্দেশিকা</h2>
+
+        <h5 style="font-weight: 700;">১. SSLCommerz এ রেজিস্ট্রেশন</h5>
+        <ul>
+            <li><b>টেস্ট (স্যান্ডবক্স), বিনামূল্যে:</b>
+                <a href="https://developer.sslcommerz.com/registration/" target="_blank">developer.sslcommerz.com/registration</a>
+                এ ফর্ম পূরণ করুন। ট্রেড লাইসেন্স লাগবে না। ইমেইলে <b>Store ID</b> আর
+                <b>Store Password (API/Secret Key)</b> পাবেন।</li>
+            <li><b>লাইভ (আসল পেমেন্ট):</b> ট্রেড লাইসেন্স, ব্যাংক অ্যাকাউন্ট ইত্যাদি দিয়ে SSLCommerz এ
+                মার্চেন্ট অ্যাকাউন্ট খুলুন। প্রতিটি লেনদেনে SSLCommerz চার্জ কাটে।
+                রিফান্ডের জন্য আপনার Odoo সার্ভারের পাবলিক IP SSLCommerz এ রেজিস্টার করাতে হবে।</li>
+        </ul>
+
+        <h5 class="mt-3" style="font-weight: 700;">২. Odoo তে সেটআপ</h5>
+        <ol>
+            <li>Apps থেকে <b>Payment Provider: SSLCommerz</b> ইনস্টল করুন।</li>
+            <li><b>Invoicing → Configuration → Payment Providers → SSLCommerz</b> খুলুন।</li>
+            <li><b>Configuration</b> ট্যাবে Store ID আর Store Password দিন। মার্চেন্ট প্যানেলের লগইন
+                পাসওয়ার্ড দেবেন না।</li>
+            <li>স্যান্ডবক্সের জন্য <b>Live</b> এ টিক দেবেন না; লাইভ ক্রেডেনশিয়াল দিলে তবেই টিক দিন।</li>
+            <li>উপরের <b>Published</b> বাটন চালু রাখুন, যাতে কাস্টমার দেখতে পায়।</li>
+        </ol>
+
+        <h5 class="mt-3" style="font-weight: 700;">৩. কাস্টমার যেভাবে পেমেন্ট করবে</h5>
+        <ol>
+            <li>কোটেশন, ইনভয়েস বা পেমেন্ট লিংক খুলে <b>Accept &amp; Pay</b> বা <b>Pay Now</b> চাপবে।</li>
+            <li>bKash, Nagad, Rocket, Card, Other Mobile Banking বা Internet Banking বেছে <b>Pay</b> চাপবে।</li>
+            <li><b>bKash / Nagad / Rocket</b> সরাসরি ওয়ালেটের পেজে নিয়ে যায়, সেখানে নম্বর, OTP আর
+                PIN দিয়ে পেমেন্ট হয়। <b>Card</b> আর বাকিগুলো SSLCommerz এর পেজ খোলে।</li>
+            <li>পেমেন্ট শেষে কাস্টমার Odoo তে ফেরত আসে, অর্ডার কনফার্ম হয় আর পেমেন্ট হিসাবে
+                এন্ট্রি হয়ে যায়।</li>
+        </ol>
+        <p><b>স্যান্ডবক্সে টেস্ট:</b> টেস্ট পেজে <b>Success</b>, <b>Success with risk</b> বা <b>Failed</b> চাপুন,
+            OTP লাগবে না। টেস্ট কার্ড: <code>4111 1111 1111 1111</code>, যেকোনো ভবিষ্যতের তারিখ, CVV <code>111</code>।</p>
+
+        <h5 class="mt-3" style="font-weight: 700;">৪. রিফান্ড যেভাবে করবেন</h5>
+        <ol>
+            <li>রিফান্ড সেলস অর্ডার থেকে না, <b>পেমেন্ট</b> থেকে হয়: <b>Invoicing → Customers → Payments</b>
+                এ কাস্টমারের পেমেন্ট খুলে <b>Refund</b> চাপুন।</li>
+            <li>পুরো টাকা রাখুন, অথবা আংশিক রিফান্ডের জন্য কম অ্যামাউন্ট দিয়ে <b>Refund</b> চাপুন।</li>
+            <li>রিফান্ড <b>Pending</b> হবে। SSLCommerz রিফান্ড শেষ করলে Odoo প্রতি ঘণ্টায় তা চেক করে
+                <b>Confirmed</b> করে, আর রিফান্ড পেমেন্ট এন্ট্রি করে।</li>
+            <li>ইনভয়েস থাকলে আয় ফেরত দেখাতে ইনভয়েস থেকে <b>Credit Note</b> করুন।</li>
+        </ol>
+        <div class="p-3 mb-3" style="background: #fff; border-left: 4px solid #16a34a; border-radius: 6px;">
+            <b>অপেক্ষা করতে না চাইলে:</b> Developer mode চালু করে <b>Settings → Technical → Scheduled Actions</b>
+            এ যান, <b>SSLCommerz: Check Refund Status</b> খুলে <b>Run Manually</b> চাপুন।
+            SSLCommerz তখনও "processing" বললে কিছুক্ষণ পর আবার চেষ্টা করুন।
+        </div>
+        <p><b>বিদেশি কারেন্সি:</b> USD, EUR ইত্যাদিতে নেওয়া পেমেন্ট SSLCommerz টাকায় রূপান্তর করে।
+            রিফান্ডও একই রেটে টাকায় পাঠানো হয়, তাই মোট রিফান্ড কখনো জমা হওয়া টাকার বেশি হয় না।</p>
+
+        <h5 class="mt-3" style="font-weight: 700;">৫. সাধারণ সমস্যা</h5>
+        <ul class="mb-0">
+            <li><b>"Store Credential Error Or Store is De-active":</b> <i>Live</i> বক্স ক্রেডেনশিয়ালের সাথে মিলছে না,
+                বা পাসওয়ার্ড ভুল (API/Secret Key দিন)।</li>
+            <li><b>"Please wait" এ আটকে আছে:</b> সার্ভারে Scheduled Actions (cron) চলছে কিনা দেখুন।</li>
+            <li><b>Refund বাটন নেই:</b> পেমেন্টটা SSLCommerz থেকে আসা হতে হবে, আর আপনার Billing বা
+                Accountant অ্যাক্সেস লাগবে।</li>
+            <li><b>রিফান্ড Pending থেকে যাচ্ছে:</b> SSLCommerz এখনো প্রসেস করছে। লাইভে সার্ভারের IP রেজিস্টার
+                করা আছে কিনা দেখুন।</li>
+        </ul>
+    </div>
 
     <!-- ===== SUPPORT ===== -->
     <h2 class="mt-5 mb-3" style="color: #1e3a8a; font-weight: 700;">Support</h2>
