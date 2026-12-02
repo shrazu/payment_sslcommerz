@@ -6,6 +6,7 @@
     <record id="payment_method_card" model="payment.method">
         <field name="name">Card</field>
         <field name="code">card</field>
+        <field name="support_refund">partial</field>
         <field name="sequence">10</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
         <field name="image" type="bytes" file="payment/static/img/card.png"/>
@@ -16,6 +17,7 @@
     <record id="payment_method_bkash" model="payment.method">
         <field name="name">bKash</field>
         <field name="code">bkash</field>
+        <field name="support_refund">partial</field>
         <field name="sequence">1</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
         <field name="image" type="bytes" file="payment_sslcommerz/static/img/bkash.png"/>
@@ -24,6 +26,7 @@
     <record id="payment_method_nagad" model="payment.method">
         <field name="name">Nagad</field>
         <field name="code">nagad</field>
+        <field name="support_refund">partial</field>
         <field name="sequence">2</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
         <field name="image" type="bytes" file="payment_sslcommerz/static/img/nagad.png"/>
@@ -32,6 +35,7 @@
     <record id="payment_method_rocket" model="payment.method">
         <field name="name">Rocket</field>
         <field name="code">rocket</field>
+        <field name="support_refund">partial</field>
         <field name="sequence">3</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
         <field name="image" type="bytes" file="payment_sslcommerz/static/img/rocket.png"/>
@@ -42,6 +46,7 @@
     <record id="payment_method_mobile" model="payment.method">
         <field name="name">Other Mobile Banking</field>
         <field name="code">mobile</field>
+        <field name="support_refund">partial</field>
         <field name="sequence">15</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
         <field name="image" type="bytes" file="payment/static/img/mobile.png"/>
@@ -50,6 +55,7 @@
     <record id="payment_method_bank" model="payment.method">
         <field name="name">Internet Banking</field>
         <field name="code">bank</field>
+        <field name="support_refund">partial</field>
         <field name="sequence">20</field>
         <field name="provider_id" ref="payment_provider_sslcommerz"/>
         <field name="image" type="bytes" file="payment/static/img/bank.png"/>

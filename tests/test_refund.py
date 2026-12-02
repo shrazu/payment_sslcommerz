@@ -161,3 +161,11 @@ class TestRefund(SSLCommerzCommon):
             self.env["payment.transaction"]._sslcommerz_cron_check_refunds()
         self.assertEqual(send_mock.call_args.kwargs["params"]["refund_ref_id"], "REF1")
         record_mock.assert_called_once_with(response)
+
+    def test_primary_payment_methods_support_refunds(self):
+        """Odoo only shows the Refund button when the payment method supports refunds too."""
+        methods = self.sslcommerz.with_context(active_test=False).payment_method_ids.filtered(
+            lambda pm: not pm.primary_payment_method_id
+        )
+        self.assertTrue(methods)
+        self.assertEqual(set(methods.mapped("support_refund")), {"partial"})

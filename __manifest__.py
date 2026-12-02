@@ -1,6 +1,6 @@
 {
     "name": "Payment Provider: SSLCommerz",
-    "version": "20.0.1.3.0",
+    "version": "20.0.1.4.0",
     "category": "Accounting/Payment Providers",
     "sequence": 350,
     "summary": "Bangladeshi payment gateway: bKash, Nagad, Rocket, cards and internet banking.",
